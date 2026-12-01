@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="914" viewBox="0 0 1120 914" role="img" aria-labelledby="title description">
+  <title id="title">Хранение в компактной скамье</title>
+  <desc id="description">Два варианта компоновки, проверка полного перекрытия проёма дверцами и схема хранения и установки поручня. Размеры условные, ширина корпуса на сравнении одинаковая.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#22726d"/>
+    </marker>
+    <g id="dumbbell">
+      <path d="M9 10h14" fill="none" stroke="#3b4146" stroke-width="4" stroke-linecap="round"/>
+      <rect x="3" y="2" width="8" height="16" rx="2" fill="#565d61"/>
+      <rect x="21" y="2" width="8" height="16" rx="2" fill="#565d61"/>
+    </g>
+    <g id="pair">
+      <rect x="0" y="0" width="66" height="62" rx="7" fill="#e1dfdc" stroke="#9e9891"/>
+      <path d="M8 16h10m28 0h10M8 43h10m28 0h10" stroke="#998d7e" stroke-width="9" stroke-linecap="round"/>
+      <use href="#dumbbell" x="17" y="6"/>
+      <use href="#dumbbell" x="17" y="33"/>
+      <rect x="19" y="66" width="28" height="4" rx="2" fill="#7b6c5a"/>
+    </g>
+    <g id="ball">
+      <circle r="23" fill="#faf2e1" stroke="#966b32" stroke-width="2"/>
+      <circle r="16" fill="#d5aa69"/>
+      <path d="M-15 2Q0-8 15 2" fill="none" stroke="#996b3d" stroke-width="1.5"/>
+    </g>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #253332; }
+      .title { font-size: 30px; font-weight: 650; }
+      .heading { font-size: 21px; font-weight: 650; }
+      .label { font-size: 16px; }
+      .note { font-size: 15px; fill: #4a5654; }
+      .body { fill: #f0e5d7; stroke: #8a735e; stroke-width: 1.5; }
+      .seat { fill: #8d7e72; }
+      .mat { fill: #b6d6cc; stroke: #22726d; stroke-width: 1.6; }
+      .movement { fill: none; stroke: #22726d; stroke-width: 2; marker-end: url(#arrow); }
+      .rail { fill: none; stroke: #31555d; stroke-width: 8; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="1120" height="914" fill="#faf8f3"/>
+  <text class="title" x="40" y="50">Фасады, коврик и поручень</text>
+  <text class="note" x="40" y="76">Условные схемы в одинаковой проекции и ширине корпуса</text>
+
+  <rect x="40" y="99" width="502" height="252" rx="12" fill="#fffdf8" stroke="#d7ccc0"/>
+  <text class="heading" x="60" y="132">А. Коврик через торец</text>
+  <text class="note" x="60" y="155">Веса в одном ряду, мяч с краю</text>
+  <rect class="seat" x="74" y="170" width="146" height="18" rx="5"/>
+  <rect class="seat" x="224" y="170" width="282" height="18" rx="5"/>
+  <rect class="body" x="74" y="188" width="432" height="119" rx="7"/>
+  <rect class="mat" x="254" y="196" width="252" height="19" rx="3"/>
+  <path class="movement" d="M500 205H525"/>
+  <use href="#pair" x="105" y="225"/>
+  <use href="#pair" x="192" y="225"/>
+  <use href="#pair" x="299" y="225"/>
+  <use href="#pair" x="374" y="225"/>
+  <use href="#ball" x="470" y="260"/>
+  <text class="note" x="60" y="331">Коврик лежит вдоль в плоском верхнем отсеке</text>
+
+  <rect x="578" y="99" width="502" height="252" rx="12" fill="#fffdf8" stroke="#d7ccc0"/>
+  <text class="heading" x="598" y="132">Б. Коврик через передний цоколь</text>
+  <text class="note" x="598" y="155">Две группы по две пары, мяч в центре</text>
+  <rect class="seat" x="612" y="170" width="146" height="18" rx="5"/>
+  <rect class="seat" x="762" y="170" width="282" height="18" rx="5"/>
+  <rect class="body" x="612" y="188" width="432" height="119" rx="7"/>
+  <use href="#pair" x="625" y="199"/>
+  <use href="#pair" x="704" y="199"/>
+  <use href="#ball" x="799" y="232"/>
+  <use href="#pair" x="882" y="199"/>
+  <use href="#pair" x="961" y="199"/>
+  <rect class="mat" x="744" y="280" width="169" height="19" rx="3"/>
+  <path class="movement" d="M930 286v30"/>
+  <text class="note" x="598" y="331">Плоский отсек открывается вперёд</text>
+
+  <rect x="40" y="370" width="1040" height="185" rx="12" fill="#fffdf8" stroke="#d7ccc0"/>
+  <text class="heading" x="60" y="403">Проверка двух закрытых дверец</text>
+  <rect class="seat" x="74" y="424" width="146" height="18" rx="5"/>
+  <rect class="seat" x="224" y="424" width="282" height="18" rx="5"/>
+  <rect class="body" x="74" y="442" width="432" height="76" rx="7"/>
+  <rect x="82" y="447" width="206" height="66" rx="2" fill="#d7b998" stroke="#8a735e"/>
+  <rect x="292" y="447" width="206" height="66" rx="2" fill="#d7b998" stroke="#8a735e"/>
+  <path d="M87 451h406v58H87Z" fill="none" stroke="#7b292d" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M290 444v72" stroke="#2f3736" stroke-width="1.5"/>
+  <text class="note" x="74" y="541">Пунктир — проём за фасадами</text>
+  <text class="label" x="550" y="449">Обе створки доходят до линии встречи.</text>
+  <text class="label" x="550" y="477">Общие верхняя и нижняя кромки закрывают проём.</text>
+  <text class="note" x="550" y="507">Зазоры уточняются по реальным петлям и корпусу.</text>
+
+  <rect x="40" y="574" width="1040" height="300" rx="12" fill="#fffdf8" stroke="#d7ccc0"/>
+  <text class="heading" x="60" y="607">Поручень хранится в скамье</text>
+  <text class="label" x="60" y="637">Хранение. Вид сзади</text>
+  <text class="label" x="598" y="637">При занятии. Узел на торце сиденья</text>
+  <rect class="seat" x="74" y="683" width="146" height="18" rx="5"/>
+  <rect class="seat" x="224" y="683" width="282" height="18" rx="5"/>
+  <rect class="body" x="74" y="701" width="432" height="102" rx="7"/>
+  <rect x="91" y="711" width="399" height="83" rx="5" fill="#e5ecee" stroke="#31555d" stroke-dasharray="5 4"/>
+  <path class="rail" d="M125 727H440Q455 727 455 742V766Q455 781 440 781H125"/>
+  <text class="note" x="60" y="829">П-образная деталь лежит вдоль в задней кассете.</text>
+  <text class="note" x="60" y="850">С торца выходит по направляющей кассеты.</text>
+
+  <rect class="body" x="665" y="701" width="379" height="102" rx="7"/>
+  <rect class="seat" x="665" y="683" width="145" height="18" rx="5"/>
+  <rect class="seat" x="814" y="683" width="230" height="18" rx="5"/>
+  <path d="M656 772h103" stroke="#69594d" stroke-width="14" stroke-linecap="round"/>
+  <path class="rail" d="M669 768V671Q669 658 682 658H732Q745 658 745 671V768"/>
+  <circle cx="669" cy="772" r="7" fill="#314e53" stroke="#fffdf8" stroke-width="2"/>
+  <circle cx="745" cy="772" r="7" fill="#314e53" stroke="#fffdf8" stroke-width="2"/>
+  <text class="note" x="598" y="829">Обе стойки входят в гнёзда несущей рамы.</text>
+  <text class="note" x="598" y="850">Положение гнёзд и фиксацию проверяем на макете.</text>
+</svg>
