@@ -1,6 +1,8 @@
-"""Five printable A3 research sheets; editable SVG, explicit assumed envelopes."""
+"""Four printable A3 research sheets with editable SVG and assumed envelopes."""
 from pathlib import Path
-import sys, json, math, argparse, base64
+import argparse
+import json
+import math
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -10,7 +12,6 @@ from build_spatial_boards import Sheet, C, svg, pdf_draw, figure
 ROOT=Path(__file__).resolve().parents[1]
 STEM='Movement_and_form_studies_A3_2026-11-06'
 MODEL=ROOT/'research/movement-envelopes-2026-11-06.json'
-ASSET=ROOT/'design/assets/concepts-2026-11-06/form-studies.png'
 
 def title(s,t,sub):
     s.text(12,19,t,23,bold=True)
@@ -132,13 +133,6 @@ def heights(m):
     s.text(12,286,'На следующем обмере: линейка в кадре, виды сверху/сбоку, все фазы и инвентарь. Высоты и углы не восстанавливать только по росту [S8].',9.1,C['gray'])
     return s
 
-def sketches(m):
-    s=Sheet();title(s,'Три возможных направления формы','Предварительные эскизы: сверху хранение, снизу подготовка места. Материал, нагрузка и размерный ряд остаются открытыми.')
-    for i,t in enumerate(['А. Скамья-хранилище','Б. Независимые модули','В. Вертикальное хранение']):s.text(46+i*110,43,t,11.4,C['teal'],True)
-    s.e.append(dict(kind='image',path=str(ASSET),x=45,y=49,w=330,h=220))
-    s.para(12,280,396,'Форма сравнивается по сценарию и занимаемому месту. Эскизы созданы ИИ; конструктивный принцип и пробные размеры показаны на следующем листе. Это не чертёж для изготовления.',9.7,4.1,max_lines=2)
-    return s
-
 def structures(m):
     s=Sheet();title(s,'Конструкция: опоры, хранение и ограничения','Схемы показывают предполагаемый путь нагрузки. Стрелки качественные; толщина деталей, крепёж, допустимые массы и прочность ещё не рассчитаны.')
     heads=['А. Неподвижный несущий верх','Б. Два самостоятельных каркаса','В. Корпус отдельно от пола']
@@ -192,24 +186,20 @@ def structures(m):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--output-dir',type=Path,default=ROOT/'outputs/current');a=ap.parse_args();out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     pdfmetrics.registerFont(TTFont('Spatial','C:/Windows/Fonts/arial.ttf'));pdfmetrics.registerFont(TTFont('SpatialBold','C:/Windows/Fonts/arialbd.ttf'))
-    m=json.loads(MODEL.read_text(encoding='utf-8'));sheets=[functions(m),zones(m),heights(m),sketches(m),structures(m)]
-    pdf=out/(STEM+'.pdf');svgs=[out/f'{STEM}_{i+1:02d}.svg' for i in range(5)]
+    m = json.loads(MODEL.read_text(encoding='utf-8'))
+    # Keep the original SVG numbers used by links to the remaining sheets.
+    sheets = {1: functions(m), 2: zones(m), 3: heights(m), 5: structures(m)}
+    pdf = out / (STEM + '.pdf')
+    svgs = [out / f'{STEM}_{number:02d}.svg' for number in sheets]
     if any(p.exists() for p in [pdf]+svgs):raise FileExistsError('Refusing to overwrite existing output')
     c=canvas.Canvas(str(pdf),pagesize=(420*mm,297*mm));c.setTitle('Движения, пространство и первые формы');c.setAuthor('Диплом: исследовательские варианты')
-    for sh,path in zip(sheets,svgs):
-        normal=Sheet();normal.e=[e for e in sh.e if e['kind']!='image'];content=svg(normal)
-        for e in sh.e:
-            if e['kind']!='image':continue
-            data=base64.b64encode(Path(e['path']).read_bytes()).decode()
-            tag=f'<image x="{e["x"]}" y="{e["y"]}" width="{e["w"]}" height="{e["h"]}" href="data:image/png;base64,{data}"/>'
-            content=content.replace('</svg>',tag+'\n</svg>')
-        path.write_text(content,encoding='utf-8');pdf_draw(c,normal)
-        for e in sh.e:
-            if e['kind']=='image':c.drawImage(e['path'],e['x']*mm,(297-e['y']-e['h'])*mm,e['w']*mm,e['h']*mm,mask='auto')
+    for sheet, path in zip(sheets.values(), svgs):
+        path.write_text(svg(sheet), encoding='utf-8')
+        pdf_draw(c, sheet)
         c.showPage()
     c.save()
     build=ROOT/'.codex-build/movement-form-2026-11-06';build.mkdir(parents=True,exist_ok=True)
-    (build/'layout.json').write_text(json.dumps([s.e for s in sheets],ensure_ascii=False,indent=2),encoding='utf-8')
+    (build/'layout.json').write_text(json.dumps([s.e for s in sheets.values()],ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'pdf':str(pdf),'svg':[str(p) for p in svgs],'pages':len(sheets)}))
 
 if __name__=='__main__':main()

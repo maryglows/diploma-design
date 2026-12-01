@@ -144,6 +144,6 @@ def main():
     with combined.open('wb') as f:writer.write(f)
     b=ROOT/'.codex-build/simple-movements-2026-11-06';b.mkdir(parents=True,exist_ok=True)
     (b/'layout.json').write_text(json.dumps([s.e for s in sheets],ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps({'simple_pdf':str(pdf),'combined_pdf':str(combined),'simple_pages':3,'combined_pages':7}))
+    print(json.dumps({'simple_pdf':str(pdf),'combined_pdf':str(combined),'simple_pages':len(sheets),'combined_pages':len(writer.pages)}))
 
 if __name__=='__main__':main()
