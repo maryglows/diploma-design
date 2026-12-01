@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,json,subprocess
 import pymupdf
+from verification_report import write_report
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'research/analogs/detail-v2-2026-11-21'
@@ -72,8 +73,8 @@ def verify():
  result=dict(status='passed',models_main=13,models_inventory=2,cards=196,unique_source_assets=163,
   min_embedded_ppi=min(p['ppi'] for p in placements),pdfs=report,individual_pdfs_match_bundle=True,
   source_hashes_verified=True,source_documents=source_documents,preserved_originals=originals,
-  preserved_against_commit=BASE,visual_review='All 19 main pages, 2 inventory pages and 2 guide pages reviewed; corrected Solo and Technogym captions rechecked.')
- (DATA/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  preserved_against_commit=BASE,visual_review='Not assessed by this script.')
+ write_report(ROOT, 'analog-detail-print-v2.json', result)
  print(json.dumps({k:result[k] for k in ['status','cards','models_main','models_inventory','unique_source_assets','min_embedded_ppi']},ensure_ascii=False))
 
 if __name__=='__main__':verify()
