@@ -69,17 +69,19 @@ def kit_board(m):
     s.note(280,249,126,'Для смены пользователя','Лёгкие предметы видны; тяжёлые убраны отдельно. Способ закрывания и ограничения доступа ещё предстоит выбрать.')
     return s
 
-def concept_board(m,c):
+def concept_board(c):
     s=Board();names={'A':'Вариант 1. Открытая скамья','B':'Вариант 2. Сиденье в открытой раме','C':'Вариант 3. Консоль со складным сиденьем'}
-    s.heading(names[c['id']],'Один полезный набор, три пользователя по очереди. Цвет показывает контактные поверхности; материал, размеры и допустимые нагрузки пока не выбраны.')
-    s.picture(c['image'],12,51,274,183)
-    for n,(x,y) in enumerate([(16,53),(153,53),(16,145),(153,145)],1):s.marker(x,y,n)
+    s.heading(names[c['id']], 'Один полезный набор, три пользователя по очереди. Материал, размеры и допустимые нагрузки пока не выбраны.')
     labels=[('Собрано',c['what']),('Ребёнок',c['child']),('Молодой взрослый',c['young']),('Пожилой пользователь',c['older'])]
-    for i,(head,body) in enumerate(labels):
-        y=52+i*47;s.marker(295,y-1,i+1);s.text(302,y,head,12.1,C['teal'],True);s.para(294,y+7,113,body,10.5,4.4,max_lines=8)
-    s.note(12,252,123,'Что даёт этот вариант',c['strength'])
-    s.note(146,252,123,'Что может мешать',c['weakness'])
-    s.note(280,252,126,'Что проверить первым',c['checks'])
+    for i, (head, body) in enumerate(labels):
+        x = 12 + 201 * (i % 2)
+        y = 52 + 78 * (i // 2)
+        s.rect(x, y, 195, 66, '#F7FAF9', C['light'], .25)
+        s.text(x + 7, y + 13, head, 15, C['teal'], True)
+        s.para(x + 7, y + 27, 180, body, 13, 5.7, max_lines=6)
+    s.note(12,221,123,'Что даёт этот вариант',c['strength'])
+    s.note(146,221,123,'Что может мешать',c['weakness'])
+    s.note(280,221,126,'Что проверить первым',c['checks'])
     return s
 
 def sequence_board(m):
@@ -95,12 +97,9 @@ def sequence_board(m):
     s.note(280,262,126,'Что рисунок ещё не доказывает','Устойчивость и прочность опоры. Связь перекладины с основанием нужно рассчитать и проверить на образце.')
     return s
 
-def comparison_board(m):
+def comparison_board():
     s=Board();s.heading('Шаг 5. Сравниваю использование и смену людей','Общая функция проверяется на разных конструкциях. Оценки ниже - выводы по эскизам, без обмеров и испытаний; окончательный вариант ещё не выбран.')
-    for i,c in enumerate(m['concepts']):
-        x=12+134*i;s.text(x,49,['1. Скамья','2. Открытая рама','3. Складная консоль'][i],14,C['teal'],True)
-        s.picture(c['image'],x,55,128,82)
-    widths=[62,111,111,112];xs=[12,74,185,296];y=148
+    widths=[62,111,111,112];xs=[12,74,185,296];y=60
     rows=[
       ['Что меняется','Скамья','Рама','Консоль'],
       ['Перед посадкой','Сиденье уже готово','Сиденье уже готово','Развернуть сиденье и опорную рамку'],
@@ -109,11 +108,11 @@ def comparison_board(m):
       ['Главная проверка','Посадка, хват, доступ под сиденьем','Место локтей и стоп между рамами','Фиксаторы, передние опоры и устойчивость'],
       ['Смена пользователя','Убрать панель и предметы перед посадкой','Убрать панель и вернуть предметы','Дополнительно открыть/закрыть сиденье']]
     for j,row in enumerate(rows):
-        h=13 if j==0 else 18;s.rect(12,y,396,h,C['pale'] if j%2==0 else '#F8FAFA')
-        for i,v in enumerate(row):s.para(xs[i]+2,y+5,widths[i]-4,v,10.3,4.2,bold=j==0 or i==0,max_lines=3)
+        h=16 if j==0 else 26;s.rect(12,y,396,h,C['pale'] if j%2==0 else '#F8FAFA')
+        for i,v in enumerate(row):s.para(xs[i]+4,y+9,widths[i]-8,v,12,5.2,bold=j==0 or i==0,max_lines=3)
         y+=h+1
-    s.note(12,269,258,'Следующий шаг','Предлагаю сравнить скамью и раму в полноразмерной компоновке. Складной вариант оставить для отдельной проверки механизма; это предложение, а не выбор автора.')
-    s.para(280,269,126,'Сначала: посадка, хват и место тела. Затем: прочность, устойчивость, материал и узлы. Все три группы остаются в задании.',10.8,4.5,bold=True,color=C['teal'],max_lines=5)
+    s.note(12,238,258,'Следующий шаг','Предлагаю сравнить скамью и раму в полноразмерной компоновке. Складной вариант оставить для отдельной проверки механизма; это предложение, а не выбор автора.')
+    s.para(280,238,126,'Сначала: посадка, хват и место тела. Затем: прочность, устойчивость, материал и узлы. Все три группы остаются в задании.',10.8,4.5,bold=True,color=C['teal'],max_lines=5)
     return s
 
 def draw_pdf(c,s):
@@ -202,7 +201,9 @@ def main():
     if any(p.exists() for p in targets):raise FileExistsError('Existing deliverables will not be overwritten')
     pdfmetrics.registerFont(TTFont('Spatial','C:/Windows/Fonts/arial.ttf'));pdfmetrics.registerFont(TTFont('SpatialBold','C:/Windows/Fonts/arialbd.ttf'))
     m=json.loads(MODEL.read_text(encoding='utf-8'))
-    boards=[movement_board(m),analog_board(m),kit_board(m)]+[concept_board(m,c) for c in m['concepts']]+[sequence_board(m),comparison_board(m)]
+    boards = [movement_board(m), analog_board(m), kit_board(m)]
+    boards.extend(concept_board(concept) for concept in m['concepts'])
+    boards.extend([sequence_board(m), comparison_board()])
     pdf=canvas.Canvas(str(targets[0]),pagesize=(420*mm,297*mm));pdf.setTitle('От движения к функции и устройству изделия');pdf.setAuthor('Диплом: этап S')
     vectors=[]
     for i,b in enumerate(boards,1):
