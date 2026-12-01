@@ -13,9 +13,8 @@
   h2 { margin: 0 0 1.6mm; font-size: 13.5pt; line-height: 1.2; }
   p { margin: 0; }
   .lead { max-width: 166mm; font-size: 11pt; }
-  .views { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4mm; margin: 4mm 0; }
-  figure { margin: 0; }
-  .views img, .views svg { display: block; width: 100%; height: 71mm; object-fit: contain; }
+  .views { margin: 4mm 0; text-align: center; }
+  .views svg { display: block; width: 100%; height: 71mm; }
   figcaption { margin-top: 1.5mm; font-size: 8.6pt; color: #40594f; }
   .how { padding: 3.5mm 0; border-top: .6pt solid #a4b5aa; border-bottom: .6pt solid #a4b5aa; }
   .how p + p { margin-top: 1.4mm; }
@@ -32,12 +31,7 @@
   <h1>Примерка перекладины</h1>
   <p class="lead">Перед подъёмом пяток человек подходит к короткому торцу скамьи. Легко ли положить руки на перекладину на этой высоте? Хватает ли места между стойками?</p>
 
-  <div class="views">
-    <figure>
-      <img src="start-position.png" alt="Обе кисти на поперечной перекладине у торца, пятки опущены, сиденье свободно">
-      <figcaption>Исходная поза. Поисковая иллюстрация по эскизу скамьи и кадру A из NHS Calf raises.</figcaption>
-    </figure>
-    <figure>
+    <figure class="views">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 240" role="img" aria-label="Вид с торца. От пола до верха 900 мм, в просвете между стойками 360 мм">
         <defs>
           <marker id="arrow" orient="auto-start-reverse" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="6" markerHeight="5">
@@ -62,7 +56,6 @@
       </svg>
       <figcaption>Вид со стороны человека. Размеры эскиза в миллиметрах. Размечай картон рулеткой.</figcaption>
     </figure>
-  </div>
 
   <section class="how">
     <h2>Собрать фрагмент 1:1</h2>
