@@ -1,13 +1,11 @@
-"""Four printable A3 research sheets with editable SVG and assumed envelopes."""
+"""Four editable A3 research sheets with assumed envelopes."""
 from pathlib import Path
 import argparse
 import json
 import math
-from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.units import mm
-from build_spatial_boards import Sheet, C, svg, pdf_draw, figure
+from build_spatial_boards import Sheet, C, svg, figure
 
 ROOT=Path(__file__).resolve().parents[1]
 STEM='Movement_and_form_studies_A3_2026-11-06'
@@ -183,23 +181,27 @@ def structures(m):
     s.text(12,292,'Пробные размеры - предложения помощника. Степ, прыжки, подвешивание и анкер ленты в эти варианты не включены.',9,C['gray'])
     return s
 
-def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--output-dir',type=Path,default=ROOT/'outputs/current');a=ap.parse_args();out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
-    pdfmetrics.registerFont(TTFont('Spatial','C:/Windows/Fonts/arial.ttf'));pdfmetrics.registerFont(TTFont('SpatialBold','C:/Windows/Fonts/arialbd.ttf'))
-    m = json.loads(MODEL.read_text(encoding='utf-8'))
+def build_research_sheets():
+    pdfmetrics.registerFont(TTFont('Spatial', 'C:/Windows/Fonts/arial.ttf'))
+    pdfmetrics.registerFont(TTFont('SpatialBold', 'C:/Windows/Fonts/arialbd.ttf'))
+    model = json.loads(MODEL.read_text(encoding='utf-8'))
     # Keep the original SVG numbers used by links to the remaining sheets.
-    sheets = {1: functions(m), 2: zones(m), 3: heights(m), 5: structures(m)}
-    pdf = out / (STEM + '.pdf')
+    return {1: functions(model), 2: zones(model), 3: heights(model), 5: structures(model)}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'outputs/current')
+    out = parser.parse_args().output_dir.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    sheets = build_research_sheets()
     svgs = [out / f'{STEM}_{number:02d}.svg' for number in sheets]
-    if any(p.exists() for p in [pdf]+svgs):raise FileExistsError('Refusing to overwrite existing output')
-    c=canvas.Canvas(str(pdf),pagesize=(420*mm,297*mm));c.setTitle('Движения, пространство и первые формы');c.setAuthor('Диплом: исследовательские варианты')
+    if any(path.exists() for path in svgs):
+        raise FileExistsError('Refusing to overwrite existing output')
     for sheet, path in zip(sheets.values(), svgs):
         path.write_text(svg(sheet), encoding='utf-8')
-        pdf_draw(c, sheet)
-        c.showPage()
-    c.save()
     build=ROOT/'.codex-build/movement-form-2026-11-06';build.mkdir(parents=True,exist_ok=True)
     (build/'layout.json').write_text(json.dumps([s.e for s in sheets.values()],ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps({'pdf':str(pdf),'svg':[str(p) for p in svgs],'pages':len(sheets)}))
+    print(json.dumps({'svg': [str(path) for path in svgs], 'pages': len(sheets)}))
 
 if __name__=='__main__':main()

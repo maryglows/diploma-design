@@ -3,9 +3,7 @@ from pathlib import Path
 import argparse,json,math
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from pypdf import PdfReader,PdfWriter
+from build_movement_form_studies import STEM as RESEARCH_STEM, build_research_sheets
 from build_spatial_boards import Sheet,C,svg,pdf_draw
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -120,7 +118,7 @@ def row(s,card,x,y):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--output-dir',type=Path,default=ROOT/'outputs/current');a=ap.parse_args();out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
-    pdfmetrics.registerFont(TTFont('Spatial','C:/Windows/Fonts/arial.ttf'));pdfmetrics.registerFont(TTFont('SpatialBold','C:/Windows/Fonts/arialbd.ttf'))
+    research_sheets = build_research_sheets()
     data=json.loads((ROOT/'research/simple-movement-schemes-2026-11-06.json').read_text(encoding='utf-8'))
     names=['Стоя и на полу','Опоры и смена положения','Поворот, шаг и взаимодействие']
     sheets=[]
@@ -130,20 +128,23 @@ def main():
         s.para(12,39,396,'Размеры - прежние пробные предположения для примерки в комнате. Их ещё нужно проверить обмером. Рисунки без масштаба.',10.5,4.5,max_lines=2)
         for i,card in enumerate(data['cards'][page*3:page*3+3]):row(s,card,12,52+i*78)
         sheets.append(s)
-    pdf=out/(STEM+'.pdf');combined=out/'Movement_and_form_studies_A3_2026-11-06_v2.pdf'
+    pdf = out / (STEM + '.pdf')
+    combined = out / f'{RESEARCH_STEM}_v2.pdf'
     svgs=[out/f'{STEM}_{i+1:02d}.svg' for i in range(3)]
     if any(p.exists() for p in [pdf,combined]+svgs):raise FileExistsError('Existing deliverables will not be overwritten')
     c=canvas.Canvas(str(pdf),pagesize=(420*mm,297*mm));c.setTitle('Простые схемы движений');c.setAuthor('Диплом: схемы для обсуждения')
     for s,p in zip(sheets,svgs):pdf_draw(c,s);c.showPage();p.write_text(svg(s),encoding='utf-8')
     c.save()
-    old=PdfReader(ROOT/'outputs/current/Movement_and_form_studies_A3_2026-11-06.pdf');new=PdfReader(pdf);writer=PdfWriter()
-    writer.add_page(old.pages[0])
-    for p in new.pages:writer.add_page(p)
-    for p in old.pages[2:]:writer.add_page(p)
-    writer.add_metadata({'/Title':'Анализ движений и формы: простые схемы, версия 2'})
-    with combined.open('wb') as f:writer.write(f)
+    combined_sheets = [research_sheets[1], *sheets, research_sheets[3], research_sheets[5]]
+    combined_canvas = canvas.Canvas(str(combined), pagesize=(420 * mm, 297 * mm))
+    combined_canvas.setTitle('Анализ движений и формы: простые схемы, версия 2')
+    for sheet in combined_sheets:
+        pdf_draw(combined_canvas, sheet)
+        combined_canvas.showPage()
+    combined_canvas.save()
     b=ROOT/'.codex-build/simple-movements-2026-11-06';b.mkdir(parents=True,exist_ok=True)
     (b/'layout.json').write_text(json.dumps([s.e for s in sheets],ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps({'simple_pdf':str(pdf),'combined_pdf':str(combined),'simple_pages':len(sheets),'combined_pages':len(writer.pages)}))
+    print(json.dumps({'simple_pdf': str(pdf), 'combined_pdf': str(combined),
+                      'simple_pages': len(sheets), 'combined_pages': len(combined_sheets)}))
 
 if __name__=='__main__':main()
