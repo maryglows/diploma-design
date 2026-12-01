@@ -3,6 +3,7 @@ from pathlib import Path
 import json,re,hashlib,subprocess
 from html.parser import HTMLParser
 import pymupdf
+from verification_report import write_report
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'outputs/current'
@@ -67,8 +68,8 @@ def verify():
   'models':15,'exercise_examples':18,'core_examples':9,'references':24,'photo_numbering_matches_v2':True,
   'local_html_images':15,'all_source_urls_embedded':True,'text_within_page_bounds':True,'min_pdf_font_pt':round(min_font,2),
   'pdf_sha256':hashlib.sha256(pdf_path.read_bytes()).hexdigest(),'preserved_originals':unchanged,
-  'visual_qa':'12 pages rendered with Poppler. All pages inspected; final label corrections rechecked. No clipped text or broken glyphs found.'}
- (DATA/'function-analysis-verification-2026-11-23.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  'visual_qa':'Not assessed by this script.'}
+ write_report(ROOT, 'analog-function-analysis.json', result)
  print(json.dumps({k:result[k] for k in ['status','pages','models','exercise_examples','references','min_pdf_font_pt']},ensure_ascii=False))
 
 if __name__=='__main__':verify()

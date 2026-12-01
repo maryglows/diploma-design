@@ -9,7 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor,white
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+from print_fonts import register_print_fonts
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph,Table,TableStyle,Image,Spacer
 import pymupdf
@@ -25,8 +25,7 @@ data=json.loads(DATA.read_text('utf-8'));sources=json.loads(SOURCE.read_text('ut
 refs={s['id']:s for s in sources}
 old=json.loads((ROOT/'research/analogs/detail-v2-2026-11-21/cards.json').read_text('utf-8'))
 assets=json.loads((ROOT/'research/analogs/detail-v2-2026-11-21/sources.json').read_text('utf-8'))
-for weight,font in [('R','segoeui.ttf'),('B','segoeuib.ttf')]:
- pdfmetrics.registerFont(TTFont(weight,str(Path('C:/Windows/Fonts')/font)))
+register_print_fonts()
 pdfmetrics.registerFontFamily('R',normal='R',bold='B',italic='R',boldItalic='B')
 styles={
  'body':ParagraphStyle('body',fontName='R',fontSize=9.3,leading=11.8,spaceAfter=4.5,textColor=HexColor('#243830')),

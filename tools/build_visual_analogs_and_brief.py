@@ -9,7 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor,white
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+from print_fonts import register_print_fonts
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph,Table,TableStyle
 
@@ -37,7 +37,7 @@ for _,pics,_ in BODY:
   record=dict(path=path.relative_to(ROOT).as_posix(),page=page,label=label,saved_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
   assets[key]=record;body_sources.append(record)
 (D/'body-photo-sources.json').write_text(json.dumps(body_sources,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-for n,f in [('R','segoeui.ttf'),('B','segoeuib.ttf')]:pdfmetrics.registerFont(TTFont(n,str(Path('C:/Windows/Fonts')/f)))
+register_print_fonts()
 pdfmetrics.registerFontFamily('R',normal='R',bold='B',italic='R',boldItalic='B')
 styles={
  'body':ParagraphStyle('body',fontName='R',fontSize=9.5,leading=12.3,spaceAfter=4,textColor=HexColor('#273A34')),
