@@ -17,7 +17,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+from print_fonts import register_print_fonts
 from pypdf import PdfReader, PdfWriter
 import pymupdf
 
@@ -25,8 +25,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'research/analogs/print-2026-11-21'
 OUT=ROOT/'outputs/current'
 NAME='Analogs_remaining_photos_A4_2026-11-21'
-for name,font in [('R','segoeui.ttf'),('B','segoeuib.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/font)))
+register_print_fonts()
 
 def item(code,caption): return dict(code=code,caption=caption)
 def section(number,title,subtitle,images,note):
@@ -224,7 +223,7 @@ def build():
     (ASSETS/'README.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
     (ASSETS/'used-sources.json').write_text(json.dumps([records[k] for k in sorted(chosen)],ensure_ascii=False,indent=2),encoding='utf-8')
     # Render the final artifact for visual QA. No inference from text extraction alone.
-    qa=ROOT/'.codex-build/analog-print-recovery-qa';qa.mkdir(exist_ok=True)
+    qa=ROOT/'.codex-build/analog-print-recovery-qa';qa.mkdir(parents=True,exist_ok=True)
     doc=pymupdf.open(OUT/f'{NAME}.pdf')
     for i,page in enumerate(doc):page.get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(qa/f'page-{i+1:02}.png')
     print(json.dumps(dict(pages=len(PAGES),placements=len(placements),unique_images=len(chosen),min_ppi=min(x['ppi'] for x in placements),total_pages=len(PdfReader(OUT/'Analogs_ALL_photos_A4_2026-11-21.pdf').pages)),ensure_ascii=False))

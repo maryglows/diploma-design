@@ -10,7 +10,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+from print_fonts import register_print_fonts
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,KeepTogether
 from reportlab.lib.utils import ImageReader
@@ -21,7 +21,7 @@ DATA=ROOT/'research/analogs/detail-v2-2026-11-21'
 OUT=ROOT/'outputs/current';PARTS=OUT/'Analog_details_v2_2026-11-21';PARTS.mkdir(exist_ok=True)
 MODELS=json.loads((DATA/'cards.json').read_text('utf-8'))
 SOURCES=json.loads((DATA/'sources.json').read_text('utf-8'))
-for name,font in [('R','segoeui.ttf'),('B','segoeuib.ttf')]:pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/font)))
+register_print_fonts()
 
 def lines(s,font,size,width):
  result=[];line=''
@@ -169,7 +169,7 @@ if __name__=='__main__':
  main=build_group([x for x in MODELS if not x['appendix']],'Analog_detail_cards_A4_2026-11-21_v2')
  appendix=build_group([x for x in MODELS if x['appendix']],'Inventory_detail_cards_A4_2026-11-21_v2',True)
  guide();write_register()
- qa=ROOT/'.codex-build/analog-detail-v2/qa';qa.mkdir(exist_ok=True)
+ qa=ROOT/'.codex-build/analog-detail-v2/qa';qa.mkdir(parents=True,exist_ok=True)
  for stem in ['Analog_detail_cards_A4_2026-11-21_v2','Inventory_detail_cards_A4_2026-11-21_v2','Analog_analysis_cues_A4_2026-11-21_v2']:
   doc=pymupdf.open(OUT/(stem+'.pdf'))
   for i,p in enumerate(doc):p.get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(qa/f'{stem}-{i+1:02}.png')

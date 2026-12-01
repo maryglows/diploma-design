@@ -3,6 +3,7 @@ from pathlib import Path
 from decimal import Decimal
 import json,re,hashlib,subprocess,xml.etree.ElementTree as ET
 import pymupdf
+from verification_report import write_report
 
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/'research/analogs/visual-brief-2026-11-25'
@@ -66,8 +67,8 @@ def verify():
   min_photo_ppi=min(p['ppi'] for p in placements),min_font_pt=round(min_font,2),
   raw_material_quote_subtotal_rub=str(total),subtotal_is_not_complete_product_cost=True,
   preserved_against_commit=BASE,preserved_files=preserved,
-  visual_review='All 28 A4 pages rendered with Poppler and inspected. Revised photo headers, cabinet captions and review links checked. Structural behaviour has not been tested.')
- (D/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  visual_review='Not assessed by this script.')
+ write_report(ROOT, 'visual-analogs-and-brief.json', report)
  print(json.dumps({k:report[k] for k in ['status','visual_details','experience_sources','requirements','concept_svgs','min_photo_ppi']},ensure_ascii=False))
 
 if __name__=='__main__':verify()
