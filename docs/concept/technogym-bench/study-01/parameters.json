@@ -1,0 +1,28 @@
+{
+  "product": "Technogym Bench · metric DGY100KGNRNR20",
+  "units": "mm",
+  "manufacturer": {
+    "length": 1129, "width": 376, "height": 455,
+    "dumbbell_pairs_kg": [10, 7.5, 5, 3.5, 2.5],
+    "knuckle_pairs_kg": [1.2, 0.8, 0.45],
+    "band_levels": ["yellow", "grey", "black"],
+    "wheels": 2
+  },
+  "study": {
+    "end_radius": 76, "shell_section": 38, "top_wrap": 15,
+    "pin_from_end": 48, "pin_from_outside_face": 12, "pin_above_floor": 43,
+    "pin_diameter": 8, "pocket_width": 42, "pocket_height": 20,
+    "pocket_depth": 30, "pocket_tilt_deg": 27,
+    "rail_top": 267, "rail_thickness": 8,
+    "dumbbell_x": [-58, 84, 212, 325, 424],
+    "dumbbell_head_radii": [68, 61, 54, 46, 39],
+    "rows_y": [-83, 61], "mat_roll_diameter": 110,
+    "wheel_diameter": 46
+  },
+  "sources": {
+    "spec": "https://www.technogym.com/en-INT/product/technogym-bench_DGY100.html",
+    "catalogue": "https://www.technogymkr.com/web/catalog/04_catalog_technogym_bench.pdf",
+    "catalogue_pages": "9–12",
+    "basis": "Размеры узлов в study заданы по пропорциям и для проверки компоновки. Профиль кармана и палец — проектная гипотеза. Размеры заводского крепежа и прочность неизвестны."
+  }
+}
