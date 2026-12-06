@@ -1,0 +1,134 @@
+{
+  "units": "mm",
+  "status": "v0.3 · движение, размеры и привод, 06.12.2026",
+  "body": {
+    "length": 1560,
+    "depth": 550,
+    "case_top": 390,
+    "corner_radius": 66,
+    "wall": 19,
+    "plinth_height": 66,
+    "plinth_inset": 37,
+    "bottom_thickness": 18,
+    "deck_top": 294,
+    "deck_thickness": 13
+  },
+  "cushions": {
+    "edge_inset": 7,
+    "joint_gap": 20,
+    "seat_length": 465,
+    "height": 55,
+    "corner_radius": 66,
+    "pivot_height_above_case": 27,
+    "board_thickness": 9,
+    "seat_angles_deg": [
+      0,
+      6,
+      10
+    ],
+    "back_end_margin": 48
+  },
+  "doors": {
+    "jamb_from_end": 63,
+    "lower_reveal": 3,
+    "header_height": 25,
+    "reveal": 2.8,
+    "leaf_thickness": 17,
+    "opening_deg": 94
+  },
+  "hatch": {
+    "opening_width": 223,
+    "opening_height": 72,
+    "opening_bottom": 206,
+    "corner_radius": 9,
+    "panel_gap": 2,
+    "panel_thickness": 12,
+    "opening_deg": 86,
+    "center_y": 0
+  },
+  "poses": {
+    "reach": 1,
+    "take": 22,
+    "rack": 46,
+    "press": 72,
+    "return": 96,
+    "drive": 108,
+    "adjust": 115,
+    "storage": 122,
+    "closed": 128,
+    "rail": 132,
+    "dimensions": 140
+  },
+  "ladder": {
+    "angles_deg": [
+      0,
+      25,
+      40,
+      55
+    ],
+    "upper_pin_x": 410,
+    "upper_pin_below_hinge": 55,
+    "bar_length": 440,
+    "bar_radius": 9,
+    "bar_z": 331,
+    "rail_y": 147,
+    "arm_y": 125
+  },
+  "handrail": {
+    "x": 754,
+    "front_y": -167,
+    "rear_y": 167,
+    "grip_z": 915,
+    "tube_diameter": 31,
+    "socket_top": 389,
+    "insert_depth": 100
+  },
+  "carriages": {
+    "first_x": -312,
+    "pitch": 90,
+    "stations": 9,
+    "rail_z": 101,
+    "rail_y": 267
+  },
+  "human": {
+    "stature_mm": 1800,
+    "reference_mm": 1800,
+    "reference_segments_mm": {
+      "sole_to_ankle": 84,
+      "lower_leg": 455,
+      "thigh": 447,
+      "hip_to_shoulder": 510,
+      "shoulder_to_vertex": 304,
+      "upper_arm": 326,
+      "forearm": 265,
+      "hand": 185,
+      "wrist_to_grip": 82,
+      "foot_length": 270,
+      "foot_width": 103,
+      "shoulder_joint_span": 400,
+      "hip_joint_span": 204,
+      "head_height": 228,
+      "head_width": 153,
+      "hip_breadth": 352,
+      "chest_breadth": 436,
+      "chest_depth": 210
+    },
+    "note": "Пропорции одного проектного манекена. Длины задаются между указанными ориентирами; не персональный обмер."
+  },
+  "drive": {
+    "channel_count": 2,
+    "drum_x": 632,
+    "drum_y": 66,
+    "drum_z": 143,
+    "drum_pitch_radius": 32,
+    "corner_radius": 31,
+    "lane_abs_y": 304,
+    "swivel_radius": 29,
+    "cable_radius": 2,
+    "drum_face_mm": 91,
+    "type": "Два независимых мотор-барабана с управлением моментом. Размеры проектные. Источник масштаба: Beyond Power VOLTRA I, 323 × 139 × 100 мм.",
+    "source": "https://www.beyond-power.com/products/voltra",
+    "installed_cable_mm": 4240,
+    "groove_pitch_mm": 4.5
+  }
+}

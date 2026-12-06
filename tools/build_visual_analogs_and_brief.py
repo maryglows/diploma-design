@@ -16,7 +16,6 @@ from reportlab.platypus import Paragraph,Table,TableStyle
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/'research/analogs/visual-brief-2026-11-25'
 ANALOGS=ROOT/'docs/analogs'
-CONCEPT=ROOT/'docs/concept'
 DESIGN=ROOT/'design/preliminary-trainer-2026-11-25';DESIGN.mkdir(parents=True,exist_ok=True)
 WORK=ROOT/'.codex-build/visual-brief-2026-11-25';WORK.mkdir(parents=True,exist_ok=True)
 data=json.loads((D/'visual-analysis.json').read_text('utf-8'))
@@ -259,7 +258,7 @@ def add_concept(doc,fig,concept):
  doc.finish()
 
 def make_brief(a,b):
- doc=Document('Preliminary_trainer_brief_A4_2026-11-25',CONCEPT)
+ doc=Document('Preliminary_trainer_brief_A4_2026-11-25',WORK)
  doc.begin('Предварительное задание на эскиз','Начало разработки модели по упражнениям, аналогам и найденному опыту использования.')
  y=doc.text(brief['purpose'],10,31,190,'body')+4
  rows=[[f['name'],f['why'],f['proposal']] for f in brief['base_functions']]
