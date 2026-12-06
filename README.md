@@ -10,6 +10,7 @@
 
 | Хочу… | Что открыть |
 | --- | --- |
+| Открыть скамью в Blender | [Рабочая модель v0.3](docs/concept/compact-bench/v0.3/compact-bench-v0.3.blend) · [Анимация жима](docs/concept/compact-bench/v0.3/renders/press.gif) |
 | Увидеть выбранную скамью и понять, что рисовать | [Референс формы от 1 декабря](docs/concept/compact-bench/author-reference-2026-12-01.png) и [паспорт тренажёра](docs/concept/passport.md). |
 | Найти материалы для будущего рендеринга | [Референсы фактуры, механизмов и управления](docs/analogs/visual-references/2026-12-01/rendering/README.md). |
 | Примерить лючок и четыре крючка для лент | [Открывание, крепления и первая проба 1:1](docs/concept/compact-bench/opening-and-handrail.md). [Расположение крючков](docs/DECISIONS.md#d-065--04122026). |

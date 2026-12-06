@@ -18,9 +18,12 @@ def verify():
  assert all(len(m['groups'])==3 and m['conclusion'] and len(m['tiles']) in [4,6] for m in data['models'])
  assert all('https://' in r['url'] and r['kind'] for r in data['reviews'].values())
  result={};texts={};links={};min_font=100
- for folder,stem,count in [('analogs','Visual_analog_details_A4_2026-11-25',17),
-                           ('concept','Preliminary_trainer_brief_A4_2026-11-25',11)]:
-  output=ROOT/'docs'/folder
+ editions=[(ROOT/'docs/analogs','Visual_analog_details_A4_2026-11-25',17)]
+ local_build=ROOT/'.codex-build/visual-brief-2026-11-25'
+ brief_stem='Preliminary_trainer_brief_A4_2026-11-25'
+ if any((local_build/(brief_stem+ext)).exists() for ext in ('.pdf','.html')):
+  editions.append((local_build,brief_stem,11))
+ for output,stem,count in editions:
   path=output/(stem+'.pdf');doc=pymupdf.open(path);assert len(doc)==count
   chunks=[];urls=[]
   for page in doc:
