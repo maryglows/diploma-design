@@ -1,6 +1,6 @@
 # Рабочие материалы диплома
 
-- [Глава 1. Обоснование необходимости тренажёра, Word v2](chapter-1/chapter-1-v2.docx) · [PDF для вычитки](chapter-1/chapter-1-v2.pdf).
+- [Глава 1. Обоснование необходимости тренажёра, Word v3](chapter-1/chapter-1-v3.docx) · [PDF для вычитки](chapter-1/chapter-1-v3.pdf).
 - Аналитические материалы первой редакции: [Word v1](chapter-1/chapter-1-v1.docx) · [PDF v1](chapter-1/chapter-1-v1.pdf) · [Тезисы и источники](chapter-1/theses-v1.md).
 - [Требования к главе 1](chapter-1/requirements.md) и [исходная методичка ВКР](chapter-1/method-vkr-27.docx).
 - [Первая глава, планшет и презентация](semester-work.md) — планы трёх работ, исходные материалы и стартовые сообщения для отдельных чатов.
