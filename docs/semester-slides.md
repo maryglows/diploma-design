@@ -4,11 +4,9 @@
 
 ## 1. Домашний тренажёр
 
-Мария Чебаненко, группа П-23. Поиск идеи, анализ пользователей и эскизы.
+Сбор материала по диплому на тему «Домашний тренажёр»
 
-**Что вставить.** Можно оставить свой титул. Если хочется добавить изображение, возьми один контур скамьи.
-
-[Контур скамьи](https://github.com/maryglows/diploma-design/blob/main/design/preliminary-trainer-2026-11-25/bench-concept.svg)
+Чебаненко Мария, П-23
 
 ## 2. Как быстро начать тренировку дома?
 
@@ -94,9 +92,9 @@
 
 После сравнения я подробнее разработала два варианта. У скамьи сиденье всегда доступно, а инвентарь расположен внизу. У напольного шкафа предметы хранятся вертикально, а перед занятием нужно откинуть сиденье и освободить место перед ним.
 
-**Что вставить.** Покажи скамью и шкаф рядом в одном интерьере. Под каждым добавь маленький эскиз в открытом состоянии.
+**Что вставить.** Покажи скамью и шкаф рядом в одном интерьере. Рядом с открытым шкафом подпиши, куда откидывается сиденье.
 
-[Оба варианта в одной комнате](https://github.com/maryglows/diploma-design/blob/b0e011b3bdbeb8e1a3453da94ed83169f475c059/design/marker-study-2026-11-26/room-compare.png) · [Скамья, два состояния](https://github.com/maryglows/diploma-design/blob/main/design/preliminary-trainer-2026-11-25/bench-concept.svg) · [Шкаф, два состояния](https://github.com/maryglows/diploma-design/blob/main/design/preliminary-trainer-2026-11-25/cabinet-concept.svg)
+[Оба варианта в одной комнате](https://github.com/maryglows/diploma-design/blob/b0e011b3bdbeb8e1a3453da94ed83169f475c059/design/marker-study-2026-11-26/room-compare.png) · [Шкаф, два состояния](https://github.com/maryglows/diploma-design/blob/main/design/preliminary-trainer-2026-11-25/cabinet-concept.svg)
 
 ## 13. Эскизы скамьи с закрытым хранением
 
